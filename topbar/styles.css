@@ -25,9 +25,9 @@
   --logos-color-primary: rgba(168, 126, 93);
   --logos-color-secondary: rgba(193, 193, 205); 
   
-  --color-main: var(--ontos-color-main);
-  --color-primary: var(--ontos-color-primary);
-  --color-secondary: var(--ontos-color-secondary);
+  --color-main: var(--pneuma-color-main);
+  --color-primary: var(--pneuma-color-primary);
+  --color-secondary: var(--pneuma-color-secondary);
 }
 
 /* Grouped color assignments: centralize where theme color variables are applied

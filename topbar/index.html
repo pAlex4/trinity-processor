@@ -29,10 +29,11 @@
         network: { type: 'network' },
         glazewm: { type: 'glazewm' },
         cpu: { type: 'cpu' },
-        date: { type: 'date', formatting: 'EEE d MMM t' },
+        date: { type: 'date', formatting: 'EEE d MMM yyyy' },
+        dateTime: { type: 'date', formatting: 't' },
         battery: { type: 'battery' },
         memory: { type: 'memory' },
-        weather: { type: 'weather' },
+        audio: { type: 'audio' }
       });
 
       createRoot(document.getElementById('root')).render(<App />);
@@ -89,41 +90,25 @@
           return <i className="nf nf-fa-battery_0"></i>;
         }
 
-        // Get icon to show for current weather status.
-        function getWeatherIcon(weatherOutput) {
-          switch (weatherOutput.status) {
-            case 'clear_day':
-              return <i className="nf nf-weather-day_sunny"></i>;
-            case 'clear_night':
-              return <i className="nf nf-weather-night_clear"></i>;
-            case 'cloudy_day':
-              return <i className="nf nf-weather-day_cloudy"></i>;
-            case 'cloudy_night':
-              return <i className="nf nf-weather-night_alt_cloudy"></i>;
-            case 'light_rain_day':
-              return <i className="nf nf-weather-day_sprinkle"></i>;
-            case 'light_rain_night':
-              return <i className="nf nf-weather-night_alt_sprinkle"></i>;
-            case 'heavy_rain_day':
-              return <i className="nf nf-weather-day_rain"></i>;
-            case 'heavy_rain_night':
-              return <i className="nf nf-weather-night_alt_rain"></i>;
-            case 'snow_day':
-              return <i className="nf nf-weather-day_snow"></i>;
-            case 'snow_night':
-              return <i className="nf nf-weather-night_alt_snow"></i>;
-            case 'thunder_day':
-              return <i className="nf nf-weather-day_lightning"></i>;
-            case 'thunder_night':
-              return <i className="nf nf-weather-night_alt_lightning"></i>;
-          }
+        function getAudioIcon(audioOutput) {
+        const volume = Math.round(audioOutput.defaultPlaybackDevice?.volume ?? 0);
+        if (volume === 0) {
+          return <i className="nf nf-fa-volume_off"></i>;
+        } else if (volume <= 33) {
+          return <i className="nf nf-fa-volume_down"></i>;
+        } else if (volume <= 66) {
+          return <i className="nf nf-md-volume_medium"></i>;
+        } else {
+          return <i className="nf nf-fa-volume_up"></i>;
         }
+      }
 
         return (
           <div className="app">
+
             <div className="left">
-              <i className="logo nf nf-fa-windows"></i>
               {output.glazewm && (
+
                 <div className="workspaces">
                   {output.glazewm.currentWorkspaces.map(workspace => (
                     <button
@@ -141,8 +126,29 @@
                 </div>
               )}
             </div>
+            
+            <div className="center">
+              
+              {output.glazewm?.focusedContainer && (
+                <ProcessIcon process={output.glazewm.focusedContainer} />
+              )}
+            
+              <i className="logo nf nf-fa-windows"></i>
 
-            <div className="center">{output.date?.formatted}</div>
+              {output.glazewm && (
+                <button
+                    className={`tiling-direction nf ${
+                      output.glazewm.tilingDirection === 'horizontal'
+                        ? 'nf-md-swap_horizontal'
+                        : 'nf-md-swap_vertical'
+                    }`}
+                    onClick={() =>
+                      output.glazewm.runCommand('toggle-tiling-direction')
+                    }
+                  ></button>
+              )}
+
+            </div>
 
             <div className="right">
               {output.glazewm && (
@@ -157,6 +163,7 @@
                       PAUSED
                     </button>
                   )}
+
                   {output.glazewm.bindingModes.map(bindingMode => (
                     <button
                       className="binding-mode"
@@ -170,17 +177,6 @@
                       {bindingMode.displayName ?? bindingMode.name}
                     </button>
                   ))}
-
-                  <button
-                    className={`tiling-direction nf ${
-                      output.glazewm.tilingDirection === 'horizontal'
-                        ? 'nf-md-swap_horizontal'
-                        : 'nf-md-swap_vertical'
-                    }`}
-                    onClick={() =>
-                      output.glazewm.runCommand('toggle-tiling-direction')
-                    }
-                  ></button>
                 </>
               )}
 
@@ -221,15 +217,79 @@
                   {Math.round(output.battery.chargePercent)}%
                 </div>
               )}
-
-              {output.weather && (
-                <div className="weather">
-                  {getWeatherIcon(output.weather)}
-                  {Math.round(output.weather.celsiusTemp)}°C
+              
+              {output.audio && (
+                <div className="audio">
+                  {getAudioIcon(output.audio)}
+                  <span
+                    className={Math.round(output.audio.defaultPlaybackDevice?.volume ?? 0) === 0 ? 'muted' : ''}
+                  >
+                    {Math.round(output.audio.defaultPlaybackDevice?.volume ?? 0)}%
+                  </span>
                 </div>
               )}
+              <div class="date">
+                {output.date?.formatted}
+              </div>
+              
+              <div class="dateTime">
+                {output.dateTime?.formatted}
+              </div>
+              
             </div>
           </div>
+        );
+      }
+
+      // Component: ProcessIcon
+      function ProcessIcon({ process }) {
+        const name = process?.processName ?? '';
+
+        // Map common process names to nerdfont icon classes or emojis as fallback.
+        const map = {
+          explorer: 'nf nf-md-folder',
+          chrome: 'nf nf-md-google_chrome',
+          msedge: 'nf nf-md-edge',
+          code: 'nf nf-dev-vscode',
+          powershell: 'nf nf-md-console',
+          terminal: 'nf nf-md-console',
+          spotify: 'nf nf-fa-spotify',
+          discord: 'nf nf-fa-discord',
+          notepad: 'nf nf-md-note',
+          "brave": 'nf nf-md-brave',
+          "firefox": 'nf nf-md-firefox',
+          "steam": 'nf nf-md-steam',
+          "whatsApp": 'nf nf-md-whatsapp'
+        };
+
+        // Find a key in the map that matches the process name (case-insensitive, substring).
+        const key = Object.keys(map).find(k =>
+          name.toLowerCase().includes(k.toLowerCase()),
+        );
+
+        const iconClass = key ? map[key] : null;
+
+        // Tooltip uses process displayName if available, otherwise the raw process name
+        const tooltip = process?.title ?? name;
+
+        return (
+          <button
+            className="process-icon"
+            title={tooltip}
+            onClick={() => {
+              // allow clicking the icon to focus the process' workspace if available
+              if (process?.workspace) {
+                output.glazewm.runCommand(`focus --workspace ${process.workspace}`);
+              }
+            }}
+          >
+            {iconClass ? (
+              <i className={iconClass} aria-hidden="true"></i>
+            ) : (
+              // Fallback: show the first character of the process name
+              <span className="process-fallback">{name.charAt(0).toUpperCase() || '?'}</span>
+            )}
+          </button>
         );
       }
     </script>

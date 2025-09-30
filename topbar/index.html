@@ -152,17 +152,17 @@
         }
 
         function getAudioIcon(audioOutput) {
-        const volume = Math.round(audioOutput.defaultPlaybackDevice?.volume ?? 0);
-        if (volume === 0) {
-          return <i className="nf nf-fa-volume_off"></i>;
-        } else if (volume <= 33) {
-          return <i className="nf nf-fa-volume_down"></i>;
-        } else if (volume <= 66) {
-          return <i className="nf nf-md-volume_medium"></i>;
-        } else {
-          return <i className="nf nf-fa-volume_up"></i>;
+          const volume = Math.round(audioOutput.defaultPlaybackDevice?.volume ?? 0);
+          if (volume === 0) {
+            return <i className="nf nf-fa-volume_off"></i>;
+          } else if (volume <= 33) {
+            return <i className="nf nf-fa-volume_down"></i>;
+          } else if (volume <= 66) {
+            return <i className="nf nf-md-volume_medium"></i>;
+          } else {
+            return <i className="nf nf-fa-volume_up"></i>;
+          }
         }
-      }
 
         return (
           <div className="app">
@@ -187,11 +187,11 @@
                 </div>
               )}
             </div>
-            
+
             <div className="center">
-              
+
               {containers.length > 0 && (
-                <>
+                <div className="process-list">
                   {containers.map(c => (
                     <ProcessIcon
                       key={c.id ?? c.processId ?? c.processName}
@@ -203,7 +203,7 @@
                       runCommand={runCommand}
                     />
                   ))}
-                </>
+                </div>
               )}
               {output.glazewm && containers.length === 0 && (
                 <div className="empty-workspace" title="No windows in this workspace">
@@ -213,7 +213,7 @@
                   </button>
                 </div>
               )}
-            
+
               <i className="logo nf nf-fa-windows"></i>
 
               {output.glazewm && (
@@ -340,7 +340,10 @@
           "brave": 'nf nf-md-brave',
           "firefox": 'nf nf-md-firefox',
           "steam": 'nf nf-md-steam',
-          "whatsApp": 'nf nf-md-whatsapp'
+          "whatsApp": 'nf nf-md-whatsapp',
+          "parsecd": '',
+          "photoshop": 'nf-dev-photoshop',
+          "obsidian": ''
         };
 
         // Find a key in the map that matches the process name (case-insensitive, substring).

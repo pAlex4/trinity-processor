@@ -76,6 +76,82 @@ body,
   justify-self: center;
 }
 
+/* Keep the logo exactly centered and make container icons expand from the
+   logo right-to-left. */
+.center {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.process-icon {
+  background: transparent;
+  color: var(--pneuma-color-pyra);
+  border-radius: 2px;
+  line-height: 1;
+  padding: 4px 4px 4px 4px;
+  border: 0;
+  cursor: pointer;
+
+  &:hover {
+   background: var(--background-color-secondary);
+  }
+}
+
+.process-icon.focused {
+  color: var(--pneuma-color-mythra) !important;
+}
+
+.process-icon i,
+.process-icon.focused i {
+  color: inherit;
+}
+
+.process-list {
+  position: absolute;
+  /* align right edge with center (logo) */
+  right: 50%;
+  display: flex;
+  flex-direction: row-reverse; /* icons will expand leftwards */
+  align-items: center;
+    gap: 0;
+  z-index: 1;
+  max-width: 45vw;
+  margin-right: 14px;
+}
+
+/* spacing controlled by process-list gap */
+.process-list .process-icon {
+  margin-right: 0px;
+  padding: 4px 0px 4px 6px;
+}
+
+.empty-workspace {
+  position: absolute;
+  right: 50%;
+  transform: translateX(-6px);
+  display: inline-flex;
+  align-items: center;
+  margin-right: 8px;
+  color: rgba(255 255 255 / 0.85);
+  z-index: 1;
+}
+
+.tiling-direction {
+  position: absolute;
+  left: calc(50% + 18px);
+  transform: translateX(0);
+  z-index: 1;
+}
+
 .right {
   justify-self: end;
 }
@@ -131,25 +207,6 @@ body,
   cursor: pointer;
 }
 
-.process-icon {
-  margin-right: 10px;
-  background: transparent;
-  color: var(--pneuma-color-main);
-  border-radius: 2px;
-  line-height: 1;
-  padding: 4px 4px 4px 8px;
-  border: 0;
-  cursor: pointer;
-
-  &:hover {
-   background: var(--background-color-secondary);
-  }
-}
-
-.process-icon.focused {
-  background: var(--background-color-secondary);
-  color: var(--pneuma-color-pyra);
-}
 
 
 

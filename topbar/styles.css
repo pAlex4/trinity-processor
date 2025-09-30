@@ -146,6 +146,32 @@ body,
   }
 }
 
+.process-icon.focused {
+  background: var(--background-color-secondary);
+  color: var(--pneuma-color-pyra);
+}
+
+
+
+.empty-workspace {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 8px;
+  color: rgba(255 255 255 / 0.85);
+}
+
+.empty-workspace .empty {
+  background: transparent;
+  border: none;
+  color: rgba(255 255 255 / 0.6);
+  margin-right: 6px;
+}
+
+.empty-label {
+  font-size: 9pt;
+  color: rgba(255 255 255 / 0.7);
+}
+
 
 .binding-mode {
   margin-right: 4px;

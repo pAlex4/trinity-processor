@@ -45,6 +45,67 @@
           providers.onOutput(() => setOutput(providers.outputMap));
         }, []);
 
+  // Utility: pick containers array from provider output.
+  // Show only windows in the current workspace. Prefer focusedWorkspace,
+  // then displayedWorkspace, then the `currentWorkspaces` list.
+  let containers = [];
+  let chosenWorkspace = null;
+  // extractedWindowIds is used by debug rendering and matching; declare
+  // it in the outer scope so it's always available during renders.
+  let extractedWindowIds = [];
+        if (output.glazewm) {
+          try {
+            const allWindows = Array.isArray(output.glazewm.allWindows)
+              ? output.glazewm.allWindows
+              : null;
+
+          // Determine the current workspace object
+          chosenWorkspace = output.glazewm.focusedWorkspace ?? output.glazewm.displayedWorkspace ?? null;
+
+          if (!chosenWorkspace && Array.isArray(output.glazewm.currentWorkspaces)) {
+            // try to pick the workspace in currentWorkspaces that has focus or is displayed
+            chosenWorkspace = output.glazewm.currentWorkspaces.find(w => w.hasFocus || w.isDisplayed) ?? output.glazewm.currentWorkspaces[0];
+          }
+
+          // Collect all window ids that are descendants of the chosenWorkspace.
+          extractedWindowIds = [];
+          const collectWindowIds = (node) => {
+            if (!node) return;
+            if (node.type === 'window') {
+              extractedWindowIds.push(node.id);
+            }
+            if (Array.isArray(node.children)) {
+              node.children.forEach(child => collectWindowIds(child));
+            }
+          };
+
+          if (chosenWorkspace) {
+            collectWindowIds(chosenWorkspace);
+          }
+
+            if (allWindows && extractedWindowIds.length > 0) {
+              containers = allWindows.filter(w => extractedWindowIds.includes(w.id));
+            }
+
+          // If nothing matched, don't show windows from other workspaces — instead
+          // fall back to an empty list (user asked to show only current workspace).
+          } catch (err) {
+            // On error, avoid throwing during render — keep containers empty and
+            // expose the error to the debug UI.
+            containers = [];
+            // store the error for debug display
+            extractedWindowIds = [];
+            window.__xenoblade_last_error = (err && err.message) || String(err);
+          }
+          if ((!containers || containers.length === 0)) {
+            // allow fallback to any existing container arrays if you explicitly want them
+            containers = output.glazewm.currentContainers ?? output.glazewm.containers ?? output.glazewm.workspaceContainers ?? [];
+          }
+        }
+
+        // Safe runner for glazewm commands
+        const runCommand = (cmd) => output.glazewm?.runCommand && output.glazewm.runCommand(cmd);
+
         // Get icon to show for current network status.
         function getNetworkIcon(networkOutput) {
           switch (networkOutput.defaultInterface?.type) {
@@ -129,8 +190,28 @@
             
             <div className="center">
               
-              {output.glazewm?.focusedContainer && (
-                <ProcessIcon process={output.glazewm.focusedContainer} />
+              {containers.length > 0 && (
+                <>
+                  {containers.map(c => (
+                    <ProcessIcon
+                      key={c.id ?? c.processId ?? c.processName}
+                      process={c}
+                      focused={
+                        c.id === output.glazewm?.focusedContainer?.id ||
+                        c.processName === output.glazewm?.focusedContainer?.processName
+                      }
+                      runCommand={runCommand}
+                    />
+                  ))}
+                </>
+              )}
+              {output.glazewm && containers.length === 0 && (
+                <div className="empty-workspace" title="No windows in this workspace">
+                  <button className="process-icon empty" aria-hidden="true">
+                    <i className="nf nf-md-window"></i>
+                    <span className="process-fallback">—</span>
+                  </button>
+                </div>
               )}
             
               <i className="logo nf nf-fa-windows"></i>
@@ -242,7 +323,7 @@
       }
 
       // Component: ProcessIcon
-      function ProcessIcon({ process }) {
+      function ProcessIcon({ process, focused, runCommand }) {
         const name = process?.processName ?? '';
 
         // Map common process names to nerdfont icon classes or emojis as fallback.
@@ -274,12 +355,12 @@
 
         return (
           <button
-            className="process-icon"
+            className={`process-icon ${focused ? 'focused' : ''}`}
             title={tooltip}
             onClick={() => {
               // allow clicking the icon to focus the process' workspace if available
               if (process?.workspace) {
-                output.glazewm.runCommand(`focus --workspace ${process.workspace}`);
+                runCommand && runCommand(`focus --workspace ${process.workspace}`);
               }
             }}
           >

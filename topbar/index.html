@@ -196,10 +196,7 @@
                     <ProcessIcon
                       key={c.id ?? c.processId ?? c.processName}
                       process={c}
-                      focused={
-                        c.id === output.glazewm?.focusedContainer?.id ||
-                        c.processName === output.glazewm?.focusedContainer?.processName
-                      }
+                      focused={c.id === output.glazewm?.focusedContainer?.id}
                       runCommand={runCommand}
                     />
                   ))}

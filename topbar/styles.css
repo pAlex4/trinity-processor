@@ -13,12 +13,52 @@
   --background-color-primary: rgba(27 23 22 / 95%);
   --background-color-secondary: rgba(46 46 46 / 95%);
 
+  --ontos-color-main: rgba(209, 55, 48);
+  --ontos-color-primary: rgba(108, 233, 254);
+  --ontos-color-secondary: rgba(245, 219, 114);
+
   --pneuma-color-main: rgba(99 195 167);
-  --pneuma-color-pyra: rgba(218 44 93);
-  --pneuma-color-pyra-secondary: rgba(10 14 13);
-  --pneuma-color-mythra: rgba(225 205 152);
-  --pneuma-color-mythra-secondary: rgba(225 225 225);
+  --pneuma-color-primary: rgba(197, 73, 78);
+  --pneuma-color-secondary: rgba(226, 209, 144);
+
+  --logos-color-main: rgba(122, 34, 251);
+  --logos-color-primary: rgba(168, 126, 93);
+  --logos-color-secondary: rgba(193, 193, 205); 
+  
+  --color-main: var(--ontos-color-main);
+  --color-primary: var(--ontos-color-primary);
+  --color-secondary: var(--ontos-color-secondary);
 }
+
+/* Grouped color assignments: centralize where theme color variables are applied
+   so future changes require editing only these selector groups. */
+/* --pneuma-color-main (applies to text/icon color) */
+i,
+.empty-workspace,
+.tiling-direction
+{
+  color: var(--color-main);
+}
+.process-icon {
+  color: var(--color-primary);
+}
+
+/* --pneuma-color-primary (applies to button backgrounds or accent color) */
+.workspace.displayed,
+.workspace.focused,
+.workspace:hover {
+  /* some selectors use this as background, some as color; individual rules
+     that require background still rely on this value - we set both to be safe */
+  color: var(--color-main);
+  background: var(--color-primary);
+  font-weight: bold;
+}
+
+/* --pneuma-color-secondary (applies to focused/active highlights) */
+.process-icon.focused {
+  color: var(--color-secondary) !important;
+}
+
 
 body, .workspace {
   color: var(--text-color);
@@ -31,7 +71,6 @@ body, .workspace {
 i {
   margin-right: 7px;
   font-size: var(--icon-size);
-  color: var(--pneuma-color-main);
 }
 
 body {
@@ -106,7 +145,6 @@ body,
 
 .process-icon {
   background: transparent;
-  color: var(--pneuma-color-pyra);
   border-radius: 2px;
   line-height: 1;
   padding: 4px 4px 4px 4px;
@@ -116,10 +154,6 @@ body,
   &:hover {
    background: var(--background-color-secondary);
   }
-}
-
-.process-icon.focused {
-  color: var(--pneuma-color-mythra) !important;
 }
 
 .process-icon i,
@@ -140,7 +174,6 @@ body,
   display: inline-flex;
   align-items: center;
   margin-right: 8px;
-  color: rgba(255 255 255 / 0.85);
   z-index: 1;
 }
 
@@ -180,16 +213,6 @@ body,
   border: none;
   border-radius: 2px;
   cursor: pointer;
-
-  &.displayed {
-    background: var(--pneuma-color-pyra);
-    color: var(--text-color);
-  }
-
-  &.focused,
-  &:hover {
-    background: var(--pneuma-color-pyra);
-  }
 }
 
 .binding-mode,
@@ -198,16 +221,13 @@ body,
 .tiling-direction
  {
   background: var(--background-color-secondary);
-  color: var(--pneuma-color-main);
+  /* color applied via grouped selector */
   border-radius: 2px;
   line-height: 1;
   padding: 4px 8px;
   border: 0;
   cursor: pointer;
 }
-
-
-
 
 .empty-workspace {
   display: inline-flex;

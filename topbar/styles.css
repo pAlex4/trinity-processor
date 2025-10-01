@@ -170,7 +170,7 @@ body,
   cursor: pointer;
 
   &:hover {
-   background: var(--background-color-secondary);
+   background: var(--background-color-primary);
   }
 }
 

@@ -7,6 +7,7 @@
 :root {
   --text-size: 10pt;
   --icon-size: 12pt;
+  --window-icon-size: 16pt;
   
   --text-color: rgba(255 255 255);
 
@@ -177,7 +178,7 @@ body,
 .process-icon i,
 .process-icon.focused i {
   color: inherit;
-  font-size: 16pt;
+  font-size: var(--window-icon-size);
 }
 
 /* spacing controlled by process-list gap */
@@ -267,7 +268,12 @@ body,
   color: rgba(255 255 255 / 0.7);
 }
 
-
+.xeno-x {
+  font-family: Helvetica, sans-serif;
+  font-weight: bold;
+  font-style: italic;
+  font-size: var(--window-icon-size);
+}
 .binding-mode {
   margin-right: 4px;
 }

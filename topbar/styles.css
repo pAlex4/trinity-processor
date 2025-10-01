@@ -28,6 +28,8 @@
   --color-main: var(--pneuma-color-main);
   --color-primary: var(--pneuma-color-primary);
   --color-secondary: var(--pneuma-color-secondary);
+
+  --logo-margin: 16px;
 }
 
 /* Grouped color assignments: centralize where theme color variables are applied
@@ -129,20 +131,17 @@ body,
   position: absolute;
   left: 50%;
   right: 50%;
-  transform: translateX(-50%);
+  transform: translateX(-100%);
   z-index: 2;
-  font-size: 25pt;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  font-size: 26pt;
   color: var(--color-main);
   margin-inline: 16px;
 }
 
-.logo {
-  /* Make inline SVG match the same sizing as icon font */
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-}
-.logo svg {
+  .logo svg {
   width: 1em;
   height: 1em;
   vertical-align: middle;
@@ -152,13 +151,14 @@ body,
 .process-list {
   position: absolute;
   /* align right edge with center (logo) */
+  transform: translateX(calc(-1 * var(--text-size)));
   right: 50%;
   display: flex;
   align-items: center;
   gap: 0;
   z-index: 1;
   max-width: 45vw;
-  margin-right: 14px;
+  margin-right: var(--logo-margin);
 }
 
 .process-icon {
@@ -177,6 +177,7 @@ body,
 .process-icon i,
 .process-icon.focused i {
   color: inherit;
+  font-size: 16pt;
 }
 
 /* spacing controlled by process-list gap */
@@ -188,7 +189,7 @@ body,
 .empty-workspace {
   position: absolute;
   right: 50%;
-  transform: translateX(-6px);
+  transform: translateX(calc(-1 * var(--text-size)));
   display: inline-flex;
   align-items: center;
   margin-right: 8px;
@@ -198,9 +199,9 @@ body,
 .tiling-direction {
   position: absolute;
   left: 50%;
-  transform: translateX(150%);
+  transform: translateX(calc(6px + var(--text-size)));
   z-index: 1;
-  margin-left: 14px;
+  margin-left: var(--logo-margin);
 }
 
 .right {

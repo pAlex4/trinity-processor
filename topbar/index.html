@@ -211,7 +211,10 @@
                 </div>
               )}
 
-              <i className="logo nf nf-fa-windows"></i>
+             {/* Inline original.svg here so it can inherit color via currentColor */}
+              <svg className="logo" viewBox="0 0 15 15" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img">
+                <polygon fill="currentColor" points="9.88,15 5.2,15 5.2,6.13 3.75,5.08 3.75,4.27 5.2,3.39 5.2,0 9.88,0 9.88,3.39 11.25,4.27 11.25,5.08 9.88,6.13" />
+              </svg>
 
               {output.glazewm && (
                 <button

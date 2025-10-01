@@ -35,7 +35,8 @@
 /* --pneuma-color-main (applies to text/icon color) */
 i,
 .empty-workspace,
-.tiling-direction
+.tiling-direction,
+.logo
 {
   color: var(--color-main);
 }
@@ -65,7 +66,7 @@ body, .workspace {
 }
 
 #root {
-  background: var(--background-color-primary);
+  background: transparent;
 }
 
 i {
@@ -93,7 +94,7 @@ body,
 }
 
 #root {
-  border-bottom: 1px solid var(--background-color-primary);
+  border-bottom: 1px solid var(--background-color-secondary);
 }
 
 .app {
@@ -127,8 +128,25 @@ body,
 .logo {
   position: absolute;
   left: 50%;
+  right: 50%;
   transform: translateX(-50%);
   z-index: 2;
+  font-size: 25pt;
+  color: var(--color-main);
+  margin-inline: 16px;
+}
+
+.logo {
+  /* Make inline SVG match the same sizing as icon font */
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+}
+.logo svg {
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+  fill: currentColor; /* ensure polygon uses currentColor if not set inline */
 }
 
 .process-list {
@@ -179,9 +197,10 @@ body,
 
 .tiling-direction {
   position: absolute;
-  left: calc(50% + 18px);
-  transform: translateX(0);
+  left: 50%;
+  transform: translateX(150%);
   z-index: 1;
+  margin-left: 14px;
 }
 
 .right {
@@ -190,7 +209,6 @@ body,
 
 .logo,
 .binding-mode,
-.tiling-direction,
 .paused-button,
 .network,
 .memory,
